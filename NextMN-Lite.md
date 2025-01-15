@@ -50,7 +50,7 @@ rect white
 end
 ```
 
-## N2 Handover Scenario 1 (preserve SRGW, preserve Anchor)
+## N2 Handover Scenario 1 (same Area: preserve SRGW, preserve Anchor)
 ```mermaid
 %%{init: { 'sequence': {'noteAlign': 'left'} , 'themeVariables':{'actorLineColor': '#333333', 'signalColor': '#000000', 'signalTextColor':'#000000'} }}%%
 sequenceDiagram
@@ -66,19 +66,14 @@ participant Anchor
 note over UE, gNB2: gNB1 initiate N2 Handover
 rect LightGreen
     gNB1->>+CP: HandoverRequired
-    CP->>+SRv6Ctrl: PFCP Session Establishment(uplinkPDR, uplinkFAR)
-    SRv6Ctrl->>+SRGW: create UL rule (match on new FTEID, same path)
-    CP->>+gNB2: HandoverRequest
-    gNB2->>+CP: HandoverRequestACK
-    CP->>+SRv6Ctrl: PFCP Session Modification(downlinkPDR, downlinkPDR)
-    SRv6Ctrl->>+Anchor: create DL rule (match on same UE, create SRH using gNB2 FTEID, desactivated)
-    CP->>+gNB1: HandoverCommand
+    CP->>+gNB2: HandoverRequest(uplinkFTEID, reusing existing one)
+    gNB2->>+CP: HandoverRequestACK(new downlinkFTEID)
+    CP->>+gNB1: HandoverCommand(setup temporary direct forwarding with gnb2 downlinkFTEID)
     gNB1->>+UE: HandoverCommand
     UE->>+gNB2: HandoverConfirm
     gNB2->>+CP: HandoverNotify
-    CP->>+SRv6Ctrl: PFCP Session Modification[update FAR from BUFF to FORW]
-    SRv6Ctrl->>+SRGW: create temporary DL redirect(oldFTEID, newFTEID)
-    SRv6Ctrl->>+Anchor: update DL rule (desactivate old rule, activate new rule)
+    CP->>+SRv6Ctrl: PFCP Session Modification(update FAR with gNB2 downlinkFTEID)
+    SRv6Ctrl->>+Anchor: update DL rule (match on same UE, create SRH using gNB2 FTEID)
 end
 ```
 
