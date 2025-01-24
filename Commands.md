@@ -7,6 +7,11 @@
   - To use multiple dataplane (each on a different slice) simultaneously, separate values with `+`: e.g. `make set/dataplane/free5gc+nextmn-srv6`
 - number of UEs per slice: `make set/nb-ue/<number>` (max: 2)
 - number of Edges: `make set/nb-edges/<number>` (max: 2)
+- `make set/handover-nextmn`: use NextMN-Lite for controlplane, pre-configure a single UE to allow handover
+- `make set/handover-nextmn-extra`: use NextMN-Lite for controlplane, pre-configure a single UE to allow handover, add a RAN Area 2
+- controlplane
+  - `make set/controlplane/free5gc: use Free5GC's controlplane and UERANSIM (default)
+  - `make set/controlplane/nextmn-lite: use NextMN-Lite controlplane and RAN
 
 ## Pull
 When you update the git repository, please ensure to update Docker images as well.
@@ -34,6 +39,7 @@ When you update the git repository, please ensure to update Docker images as wel
 - `make ping/<container-source-name>/<container-target-name>`: ping from `container-source` to `container-target`
 
 ## Using UEs
+Note: only available for UERANSIM's UEs
 - `make ue/ip/<ue-number>`: show IP Address of the UE within the Mobile Network
 - `make ue/ping/<ue-source-number>/<ue-target-number>`: ping from `ue-source` to `ue-target`
 - `make ue/switch-edge/<ue-number>`: switch edge enabled for this ue (only for NextMN-SRv6)
