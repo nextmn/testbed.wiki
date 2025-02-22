@@ -10,8 +10,8 @@
 - `make set/handover-nextmn`: use NextMN-Lite for controlplane, pre-configure a single UE to allow handover
 - `make set/handover-nextmn-extra`: use NextMN-Lite for controlplane, pre-configure a single UE to allow handover, add a RAN Area 2
 - controlplane
-  - `make set/controlplane/free5gc: use Free5GC's controlplane and UERANSIM (default)
-  - `make set/controlplane/nextmn-lite: use NextMN-Lite controlplane and RAN
+  - `make set/controlplane/free5gc`: use Free5GC's controlplane and UERANSIM (default)
+  - `make set/controlplane/nextmn-lite`: use NextMN-Lite controlplane and RAN
 
 ## Pull / Build
 When you update the git repository, please ensure to update Docker images as well.
