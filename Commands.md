@@ -13,10 +13,13 @@
   - `make set/controlplane/free5gc: use Free5GC's controlplane and UERANSIM (default)
   - `make set/controlplane/nextmn-lite: use NextMN-Lite controlplane and RAN
 
-## Pull
+## Pull / Build
 When you update the git repository, please ensure to update Docker images as well.
+You can either pull images from Docker Hub, or build them yourself (e.g. if you don't want to reach your [pull rate limit](https://docs.docker.com/docker-hub/usage/pulls/))
 - `make pull` pulls required images to run the project with the current configuration.
 - `make pull/all` pulls all images used by the project.
+- `make docker-build` build required images to run the project with the current configuration.
+- `make docker-build/all` build all images used by the project.
 
 ## Running the testbed
 - `make build`: build the testbed, without running it
