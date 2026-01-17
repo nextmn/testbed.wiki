@@ -39,7 +39,7 @@ You can either pull images from Docker Hub, or build them yourself (e.g. if you 
 - `make db/<container-name>`: enter the database associated with a container (for NextMN-SRv6)
 - `make l/<container-name>`: show logs of a container
 - `make lf/<container-name>`: show logs of a container (continuous)
-- `make ping/<container-source-name>/ip-address-target>`: ping from `container-source` to `ip-address-target`
+- `make ping/<container-source-name>/<ip-address-target>`: ping from `container-source` to `ip-address-target`
 - `make ran/<container-name>`: enter the UERANSIM command line interface (for UERANSIM containers only)
 
 ## Using UEs
