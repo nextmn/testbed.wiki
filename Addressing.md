@@ -21,6 +21,7 @@
 | dataplane | docker-compose | `10.1.4.0/24` | `fd00:0:0:0:3::/80` | (N3 + N9) Dataplane backbone                  |
 | edge      | docker-compose | `10.1.5.0/24` | disabled            | (N6) Edges instances                          |
 | nextmndb  | docker-compose | `10.1.6.0/24` | `fd00:0:0:0:4::/80` | Internal databases for NextMN                 |
+| rest      | docker-compose | `10.1.7.0/24` | `fd00:0:0:0:5::/80` | Control link for SR4MEC nodes                 | 
 | slice0    | free5gc        | `10.2.0.0/24` | disabled            | Slice 0 (SR4MEC)                              |
 | slice1    | free5gc        | `10.2.1.0/24` | disabled            | Slice 1 (ULCL Free5GC)                        |
 | slice2    | free5gc        | `10.2.2.0/24` | disabled            | Slice 2 (ULCL NextMN)                         |
@@ -85,27 +86,27 @@
 | gnbl3      | `louisroyer/dev-nextmn-gnb-lite`    | control   | `10.1.3.150`    | `fd00:0:0:0:2:8000:0:10` |                                                                     |
 | gnbl3      | `louisroyer/dev-nextmn-gnb-lite`    | dataplane | `10.1.4.140`    | auto (not used)          | Route to srgw1                                                      |
 | cp-lite    | `louisroyer/dev-nextmn-cp-lite`     | control   | `10.1.3.144`    | `fd00:0:0:0:2:8000:0:a`  |                                                                     |
-| srgw0      | `louisroyer/dev-nextmn-srv6`        | control   | `10.1.3.131`    | `fd00:0:0:0:2:8000:0:2`  |                                                                     |
+| srgw0      | `louisroyer/dev-nextmn-srv6`        | rest      | auto (not used) | `fd00:0:0:0:5:8000:0:2`  |                                                                     |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | dataplane | `10.1.4.131`    | `fd00:0:0:0:3:8000:0:2`  | IPv6 routes to SR domain (r0, r1)                                   |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | srgw0     | `10.3.0.1`      | disabled                 | H.M.GTP4.D                                                          |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | srgw0     | disabled        | `fc00:1:1::/48`          | End.M.GTP4.E                                                        |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | nextmndb  | auto            | auto                     |                                                                     |
-| srgw1      | `louisroyer/dev-nextmn-srv6`        | control   | `10.1.3.151`    | `fd00:0:0:0:2:8000:0:11` |                                                                     |
+| srgw1      | `louisroyer/dev-nextmn-srv6`        | rest      | auto (not used) | `fd00:0:0:0:5:8000:0:3`  |                                                                     |
 | srgw1      | `louisroyer/dev-nextmn-srv6`        | dataplane | `10.1.4.141`    | `fd00:0:0:0:3:8000:0:5`  | IPv6 routes to SR domain (r2)                                       |
 | srgw1      | `louisroyer/dev-nextmn-srv6`        | srgw1     | `10.3.0.2`      | disabled                 | H.M.GTP4.D                                                          |
 | srgw1      | `louisroyer/dev-nextmn-srv6`        | srgw1     | disabled        | `fc00:4:1::/48`          | End.M.GTP4.E                                                        |
 | srgw1      | `louisroyer/dev-nextmn-srv6`        | nextmndb  | auto            | auto                     |                                                                     |
-| r0         | `louisroyer/dev-nextmn-srv6`        | control   | auto            | `fd00:0:0:0:2:8000:0:4`  |                                                                     |
+| r0         | `louisroyer/dev-nextmn-srv6`        | rest      | auto (not used) | `fd00:0:0:0:5:8000:0:4`  |                                                                     |
 | r0         | `louisroyer/dev-nextmn-srv6`        | dataplane | auto (not used) | `fd00:0:0:0:3:8000:0:3`  | IPv6 routes to SR domain (srgw0)                                    |
 | r0         | `louisroyer/dev-nextmn-srv6`        | r0        | disabled        | `fc00:2:1::/48`          | End.DX4                                                             |
 | r0         | `louisroyer/dev-nextmn-srv6`        | edge      | `10.1.5.129`    | disabled                 | H.Encaps + Route to instance in edge0 (s0)                          |
 | r0         | `louisroyer/dev-nextmn-srv6`        | nextmndb  | auto            | auto                     |                                                                     |
-| r1         | `louisroyer/dev-nextmn-srv6`        | control   | auto            | `fd00:0:0:0:2:8000:0:5`  |                                                                     |
+| r1         | `louisroyer/dev-nextmn-srv6`        | rest      | auto (not used) | `fd00:0:0:0:5:8000:0:5`  |                                                                     |
 | r1         | `louisroyer/dev-nextmn-srv6`        | dataplane | auto (not used) | `fd00:0:0:0:3:8000:0:4`  | IPv6 routes to SR domain (srgw0)                                    |
 | r1         | `louisroyer/dev-nextmn-srv6`        | r1        | disabled        | `fc00:3:1::/48`          | End.DX4                                                             |
 | r1         | `louisroyer/dev-nextmn-srv6`        | edge      | `10.1.5.130`    | disabled                 | H.Encaps + Route to instances in edge1 (s1)                         |
 | r1         | `louisroyer/dev-nextmn-srv6`        | nextmndb  | auto            | auto                     |                                                                     |
-| r2         | `louisroyer/dev-nextmn-srv6`        | control   | auto            | `fd00:0:0:0:2:8000:0:12` |                                                                     |
+| r2         | `louisroyer/dev-nextmn-srv6`        | rest      | auto (not used) | `fd00:0:0:0:5:8000:0:6`  |                                                                     |
 | r2         | `louisroyer/dev-nextmn-srv6`        | dataplane | auto (not used) | `fd00:0:0:0:3:8000:0:6`  | IPv6 routes to SR domain (srgw1)                                    |
 | r2         | `louisroyer/dev-nextmn-srv6`        | r2        | disabled        | `fc00:5:1::/48`          | End.DX4                                                             |
 | r2         | `louisroyer/dev-nextmn-srv6`        | edge      | `10.1.5.137`    | disabled                 | H.Encaps + Route to instances in edge2 (s2)                         |
@@ -117,6 +118,7 @@
 | s2         | `nginx`                             | edge      | `10.1.5.138`    | disabled                 | Route to slice0 via r2, slice1 via upfa3-f5gc, slice2 via upfa3-nmn |
 | s2         | `ngnix`                             | service   | `10.4.0.1`      | disabled                 |                                                                     |
 | srv6-ctrl  | `louisroyer/dev-nextmn-srv6-ctrl`   | control   | `10.1.3.132`    | `fd00:0:0:0:2:8000:0:2`  |                                                                     |
+| srv6-ctrl  | `louisroyer/dev-nextmn-srv6-ctrl`   | rest      | auto (not used) | `fd00:0:0:0:5:8000:0:7`  |                                                                     |
 | amf        | `louisroyer/dev-free5gc-amf`        | control   | `10.1.3.133`    | auto                     |                                                                     |
 | amf        | `louisroyer/dev-free5gc-amf`        | sbi       | `10.1.1.129`    | disabled                 |                                                                     |
 | smf        | `louisroyer/dev-free5gc-smf`        | control   | `10.1.3.134`    | auto                     |                                                                     |
