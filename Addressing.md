@@ -3,7 +3,7 @@
 | Entity         | Pool          | Comment                                                                                   |
 |----------------|---------------|-------------------------------------------------------------------------------------------|
 | docker-compose | `10.1.0.0/16` | Manual allocation.                                                                        |
-| docker-compose | `fd00::/8`    | Manual allocation. TODO: RFC4194 allocation.                                              |
+| docker-compose | `fd00::/8`    | Manual allocation. TODO: RFC4193 allocation.                                              |
 | free5gc        | `10.2.0.0/16` | Manual allocation. NB: IPv6 unsupported in RAN.                                           |
 | nextmn         | `fc00::/8`    | SR domain. Manual allocation. NB: no RFC4194 allocation because /64 subnets is too short. |
 | nextmn         | `10.3.0.0/16` | SR/GTP interworking (N3). Manual allocation in SRGWs.                                     |
