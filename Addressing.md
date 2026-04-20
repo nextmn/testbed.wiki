@@ -21,7 +21,7 @@
 | dataplane       | docker-compose | `10.1.4.0/24` | `fd00:0:0:0:3::/80` | (N3 + N9) Dataplane backbone                  |
 | edge            | docker-compose | `10.1.5.0/24` | disabled            | (N6) Edges instances                          |
 | nextmndb        | docker-compose | `10.1.6.0/24` | `fd00:0:0:0:4::/80` | Internal databases for NextMN                 |
-| rest            | docker-compose | `10.1.7.0/24` | `fd00:0:0:0:5::/80` | Control link for SR4MEC nodes                 |
+| rest            | docker-compose | `10.1.7.0/24` | `fd00:0:0:0:5::/80` | Control link for SR4MEC nodes / NextMN-Lite   |
 | slice-sr4mec-0  | 5GC            | `10.2.0.0/24` | disabled            | SR4MEC - slice 0                              |
 | slice-sr4mec-1  | 5GC            | `10.2.1.0/24` | disabled            | SR4MEC - slice 1                              |
 | slice-f5gc-0    | 5GC            | `10.2.2.0/24` | disabled            | ULCL Free5GC - slice 0                        |
@@ -54,22 +54,22 @@
 | ue6        | `louisroyer/ueransim-ue`            | ran             | auto            | auto                     |                                                                                              |
 | ue6        | `louisroyer/ueransim-ue`            | slice-nmn-upf-0 | auto            | disabled                 | Only Slice ULCL NextMN 0 is available on this UE. Uses gNB2.                                 |
 | uel1       | `louisroyer/dev-nextmn-ue-lite`     | ran             | `10.1.0.131`    | `fd00:0:0:0:1:8000:0:4`  |                                                                                              |
-| uel1       | `louisroyer/dev-nextmn-ue-lite`     | control         | `10.1.3.143`    | `fd00:0:0:0:2:8000:0:9`  |                                                                                              |
+| uel1       | `louisroyer/dev-nextmn-ue-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:9`  |                                                                                              |
 | uel1       | `louisroyer/dev-nextmn-ue-lite`     | slice-sr4mec-0  | auto            | disabled                 | Only Slice SR4MEC 0 is available on this UE. Uses gNBl1.                                     |
 | uel2       | `louisroyer/dev-nextmn-ue-lite`     | ran             | `10.1.0.134`    | `fd00:0:0:0:1:8000:0:7`  |                                                                                              |
-| uel2       | `louisroyer/dev-nextmn-ue-lite`     | control         | `10.1.3.145`    | `fd00:0:0:0:2:8000:0:b`  |                                                                                              |
+| uel2       | `louisroyer/dev-nextmn-ue-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:a`  |                                                                                              |
 | uel2       | `louisroyer/dev-nextmn-ue-lite`     | slice-sr4mec-1  | auto            | disabled                 | Only Slice SR4MEC 1 is available on this UE. Uses gNBl2.                                     |
 | uel3       | `louisroyer/dev-nextmn-ue-lite`     | ran             | `10.1.0.135`    | `fd00:0:0:0:1:8000:0:8`  |                                                                                              |
-| uel3       | `louisroyer/dev-nextmn-ue-lite`     | control         | `10.1.3.146`    | `fd00:0:0:0:2:8000:0:c`  |                                                                                              |
+| uel3       | `louisroyer/dev-nextmn-ue-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:b`  |                                                                                              |
 | uel3       | `louisroyer/dev-nextmn-ue-lite`     | slice-f5gc-0    | auto            | disabled                 | Only Slice ULCL Free5GC 0 is available on this UE. Uses gNBl1.                               |
 | uel4       | `louisroyer/dev-nextmn-ue-lite`     | ran             | `10.1.0.136`    | `fd00:0:0:0:1:8000:0:9`  |                                                                                              |
-| uel4       | `louisroyer/dev-nextmn-ue-lite`     | control         | `10.1.3.147`    | `fd00:0:0:0:2:8000:0:d`  |                                                                                              |
+| uel4       | `louisroyer/dev-nextmn-ue-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:c`  |                                                                                              |
 | uel4       | `louisroyer/dev-nextmn-ue-lite`     | slice-f5gc-0    | auto            | disabled                 | Only Slice ULCL Free5GC 0 is available on this UE. Uses gNBl2.                               |
 | uel5       | `louisroyer/dev-nextmn-ue-lite`     | ran             | `10.1.0.137`    | `fd00:0:0:0:1:8000:0:a`  |                                                                                              |
-| uel5       | `louisroyer/dev-nextmn-ue-lite`     | control         | `10.1.3.148`    | `fd00:0:0:0:2:8000:0:e`  |                                                                                              |
+| uel5       | `louisroyer/dev-nextmn-ue-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:d`  |                                                                                              |
 | uel5       | `louisroyer/dev-nextmn-ue-lite`     | slice-nmn-upf-0 | auto            | disabled                 | Only Slice ULCL NextMN 0 is available on this UE. Uses gNBl1.                                |
 | uel6       | `louisroyer/dev-nextmn-ue-lite`     | ran             | `10.1.0.138`    | `fd00:0:0:0:1:8000:0:b`  |                                                                                              |
-| uel6       | `louisroyer/dev-nextmn-ue-lite`     | control         | `10.1.3.149`    | `fd00:0:0:0:2:8000:0:f`  |                                                                                              |
+| uel6       | `louisroyer/dev-nextmn-ue-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:e`  |                                                                                              |
 | uel6       | `louisroyer/dev-nextmn-ue-lite`     | slice-nmn-upf-0 | auto            | disabled                 | Only Slice ULCL NextMN  0is available on this UE. Uses gNBl2.                                |
 | gnb1       | `louisroyer/ueransim-gnb`           | ran             | `10.1.0.129`    | `fd00:0:0:0:1:8000:0:2`  |                                                                                              |
 | gnb1       | `louisroyer/ueransim-gnb`           | control         | `10.1.3.129`    | auto                     |                                                                                              |
@@ -78,15 +78,16 @@
 | gnb2       | `louisroyer/ueransim-gnb`           | control         | `10.1.3.130`    | auto                     |                                                                                              |
 | gnb2       | `louisroyer/ueransim-gnb`           | dataplane       | `10.1.4.130`    | auto (not used)          | Route to srgw0                                                                               |
 | gnbl1      | `louisroyer/dev-nextmn-gnb-lite`    | ran             | `10.1.0.132`    | `fd00:0:0:0:1:8000:0:5`  |                                                                                              |
-| gnbl1      | `louisroyer/dev-nextmn-gnb-lite`    | control         | `10.1.3.141`    | `fd00:0:0:0:2:8000:0:7`  |                                                                                              |
+| gnbl1      | `louisroyer/dev-nextmn-gnb-lite`    | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:f`  |                                                                                              |
 | gnbl1      | `louisroyer/dev-nextmn-gnb-lite`    | dataplane       | `10.1.4.138`    | auto (not used)          | Route to srgw0                                                                               |
 | gnbl2      | `louisroyer/dev-nextmn-gnb-lite`    | ran             | `10.1.0.133`    | `fd00:0:0:0:1:8000:0:6`  |                                                                                              |
-| gnbl2      | `louisroyer/dev-nextmn-gnb-lite`    | control         | `10.1.3.142`    | `fd00:0:0:0:2:8000:0:8`  |                                                                                              |
+| gnbl2      | `louisroyer/dev-nextmn-gnb-lite`    | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:10` |                                                                                              |
 | gnbl2      | `louisroyer/dev-nextmn-gnb-lite`    | dataplane       | `10.1.4.139`    | auto (not used)          | Route to srgw0                                                                               |
 | gnbl3      | `louisroyer/dev-nextmn-gnb-lite`    | ran             | `10.1.0.139`    | `fd00:0:0:0:1:8000:0:c`  |                                                                                              |
-| gnbl3      | `louisroyer/dev-nextmn-gnb-lite`    | control         | `10.1.3.150`    | `fd00:0:0:0:2:8000:0:10` |                                                                                              |
+| gnbl3      | `louisroyer/dev-nextmn-gnb-lite`    | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:11` |                                                                                              |
 | gnbl3      | `louisroyer/dev-nextmn-gnb-lite`    | dataplane       | `10.1.4.140`    | auto (not used)          | Route to srgw1                                                                               |
 | cp-lite    | `louisroyer/dev-nextmn-cp-lite`     | control         | `10.1.3.144`    | `fd00:0:0:0:2:8000:0:a`  |                                                                                              |
+| cp-lite    | `louisroyer/dev-nextmn-cp-lite`     | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:8`  |                                                                                              |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | rest            | auto (not used) | `fd00:0:0:0:5:8000:0:2`  |                                                                                              |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | dataplane       | `10.1.4.131`    | `fd00:0:0:0:3:8000:0:2`  | IPv6 routes to SR domain (r0, r1)                                                            |
 | srgw0      | `louisroyer/dev-nextmn-srv6`        | srgw0           | `10.3.0.1`      | disabled                 | H.M.GTP4.D                                                                                   |
@@ -166,3 +167,4 @@
 | populate   | `louisroyer/free5gc-populate`       | db              | auto            | disabled                 |                                                                                              |
 | mongodb    | `mongodb`                           | db              | auto            | disabled                 |                                                                                              |
 | nextmndb   | `postgres`                          | nextmndb        | auto            | auto                     |                                                                                              |
+| inter-areas| `louisroyer/docker-setup`           | dataplane       | `10.1.4.146`    | `fd00:0:0:0:3:8000:0:7`  | Emulates latency between edges                                                               |
